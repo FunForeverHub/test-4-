@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smartsheet Enterprise Solutions Portfolio Dashboard | NCLH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-mark">NCLH</div>
+      <nav>
+        <a href="#overview" class="active">Overview</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#savings">Savings</a>
+        <a href="#tables">Tables</a>
+        <a href="#upload">Upload Data</a>
+      </nav>
+    </aside>
+
+    <main class="dashboard">
+      <section class="hero" id="overview">
+        <div class="hero-overlay"></div>
+        <div class="hero-copy">
+          <p class="eyebrow">NCLH • Technology PMO • Smartsheet Platform</p>
+          <h1>Smartsheet Enterprise Solutions Portfolio Dashboard</h1>
+          <p class="tagline">Executive visibility into new solutions, delivery progress, enterprise impact, and annualized savings.</p>
+          <div class="metadata">
+            <span><b>Last Updated:</b> <em id="lastUpdated">—</em></span>
+            <span><b>Data Source:</b> Excel Upload</span>
+            <span><b>Reporting Year:</b> <em id="reportingYear">All</em></span>
+          </div>
+        </div>
+        <label class="upload-card" id="upload">
+          <span>Upload new data file</span>
+          <small>Drop or select .xlsx export</small>
+          <input id="fileInput" type="file" accept=".xlsx,.xls" />
+        </label>
+      </section>
+
+      <section class="filters-panel">
+        <div class="filter"><label>Category</label><select id="categoryFilter"></select></div>
+        <div class="filter"><label>Status</label><select id="statusFilter"></select></div>
+        <div class="filter"><label>Department</label><select id="departmentFilter"></select></div>
+        <div class="filter"><label>Priority</label><select id="priorityFilter"></select></div>
+        <div class="filter"><label>Year</label><select id="yearFilter"></select></div>
+        <button id="resetFilters">Reset filters</button>
+      </section>
+
+      <section class="kpis">
+        <article class="kpi"><span>Business Solutions</span><strong id="kpiSolutions">0</strong><small>Unique parent solution rows</small></article>
+        <article class="kpi"><span>Total Tickets</span><strong id="kpiTickets">0</strong><small>Filtered Jira work items</small></article>
+        <article class="kpi"><span>Initiatives</span><strong id="kpiInitiatives">0</strong><small>Ticket volume</small></article>
+        <article class="kpi"><span>Enhancements</span><strong id="kpiEnhancements">0</strong><small>Ticket volume</small></article>
+        <article class="kpi"><span>KTLO</span><strong id="kpiKtlo">0</strong><small>Ticket volume</small></article>
+        <article class="kpi money"><span>Annual Savings</span><strong id="kpiSavings">$0</strong><small>Parent rows only</small></article>
+        <article class="kpi"><span>Departments Impacted</span><strong id="kpiDepartments">0</strong><small>Distinct filtered departments</small></article>
+      </section>
+
+      <section class="charts" id="portfolio">
+        <div class="panel"><h2>New Solutions by Status</h2><canvas id="statusChart"></canvas></div>
+        <div class="panel"><h2>Annual Savings by Status</h2><canvas id="savingsStatusChart"></canvas></div>
+        <div class="panel"><h2>Type of Savings</h2><canvas id="savingsTypeChart"></canvas></div>
+      </section>
+
+      <section class="tables" id="tables">
+        <div class="table-card">
+          <div class="table-head"><h2>Highest Value Completed Solutions</h2><input id="completedSearch" placeholder="Search completed solutions..." /></div>
+          <div class="table-wrap"><table id="completedTable"></table></div>
+          <div class="table-actions"><span id="completedCount"></span><button data-export="completed">Export CSV</button></div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-head"><h2>Active Portfolio</h2><input id="activeSearch" placeholder="Search active portfolio..." /></div>
+          <div class="table-wrap"><table id="activeTable"></table></div>
+          <div class="table-actions"><span id="activeCount"></span><button data-export="active">Export CSV</button></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
